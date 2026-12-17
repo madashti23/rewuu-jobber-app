@@ -1,0 +1,27 @@
+# Cloudflare Worker configuration for Rewuu Feedback Forms for Jobber.
+# Deploy on the Workers Free plan: one KV namespace, zero dependencies.
+
+name = "rewuu-jobber-app"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "722ddf6e0f1149b4921a6f9727a43367"
+
+[vars]
+APP_BASE_URL = "https://rewuu-jobber-app.madashti23.workers.dev"
+JOBBER_CLIENT_ID = "6851d132-913c-46f1-b732-d7d120a0dcf2"
+JOBBER_GRAPHQL_VERSION = "2025-04-16"
+
+# Secrets — set with `npx wrangler secret put <NAME>` and never commit them:
+#   JOBBER_CLIENT_SECRET    Jobber app Client Secret from the Developer Center
+#   TOKEN_ENCRYPTION_KEY    random 32-byte string used to encrypt tokens at rest
+
+# Jobber app settings (Developer Center → Manage Apps → Rewuu Feedback Forms):
+#   OAuth Callback URL        https://rewuu-jobber-app.madashti23.workers.dev/oauth/callback
+#   Manage App URL            https://rewuu.com
+#   Scopes                    Clients (read), Jobs (read) — the minimum needed
+#   Webhooks                  APP_DISCONNECT → https://rewuu-jobber-app.madashti23.workers.dev/webhooks/jobber
+#   Refresh token rotation    ON

@@ -1,0 +1,18 @@
+{
+  "name": "rewuu-jobber-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rewuu Feedback Forms for Jobber: a zero-dependency Cloudflare Worker that connects with Jobber OAuth 2.0 and shares a Rewuu feedback form link for jobs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan:wording": "node scripts/wording-scan.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {}
+}
